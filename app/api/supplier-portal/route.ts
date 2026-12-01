@@ -1,6 +1,6 @@
 // Supplier registration and product submission forms on gulffast.co post here.
 // Each valid submission is emailed to the sales desk. Nothing is stored and no
-// files are accepted: suppliers email documents and photos to sales@ instead.
+// files are accepted: suppliers email documents and photos to bdm@ instead.
 //
 // Spam protection, in order of how much it actually protects:
 //   1. honeypot field (hp_fax) — bots fill it; we pretend success and send nothing
@@ -13,7 +13,7 @@
 //
 // Environment variables (Vercel, never committed):
 //   RESEND_API_KEY, RESEND_FROM_EMAIL  — shared with /api/enquiry
-//   SUPPLIER_FORMS_TO                  — optional, defaults to sales@gulffast.co
+//   SUPPLIER_FORMS_TO                  — optional, defaults to bdm@gulffast.co
 
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
@@ -22,10 +22,10 @@ import { isRateLimited } from '@/lib/rate-limit';
 export const runtime = 'nodejs';
 
 const ALLOWED_ORIGINS = new Set(['https://gulffast.co', 'https://www.gulffast.co']);
-const DEFAULT_TO = 'sales@gulffast.co';
+const DEFAULT_TO = 'bdm@gulffast.co';
 const MIN_ELAPSED_MS = 4000;
 const SEND_FAILURE =
-  'We could not send your form right now. Please email sales@gulffast.co or call +966 56 867 6710.';
+  'We could not send your form right now. Please email bdm@gulffast.co or call +966 56 867 6710.';
 
 const COMPANY_TYPES = ['Manufacturer', 'Distributor', 'Wholesaler', 'Authorised dealer', 'Other'];
 const AVAILABILITY = ['In stock', 'Made to order', 'Lead time on request'];
@@ -214,7 +214,7 @@ function buildEmail(s: Submission): { subject: string; text: string } {
         line('WhatsApp', s.whatsapp ?? 'same as phone'),
         '',
         'Declaration and privacy consent: both ticked.',
-        'Documents and logo: supplier was asked to email them to sales@gulffast.co.'
+        'Documents and logo: supplier was asked to email them to bdm@gulffast.co.'
       ].join('\n')
     };
   }
@@ -244,7 +244,7 @@ function buildEmail(s: Submission): { subject: string; text: string } {
       line('Minimum order quantity', s.moq),
       '',
       'Rights and accuracy confirmations: both ticked.',
-      'Photos, datasheets, certificates: supplier was asked to email them to sales@gulffast.co.'
+      'Photos, datasheets, certificates: supplier was asked to email them to bdm@gulffast.co.'
     ].join('\n')
   };
 }
